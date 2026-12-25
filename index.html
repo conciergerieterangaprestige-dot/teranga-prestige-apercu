@@ -7253,13 +7253,13 @@ if(window.__boInit){ window.__boInit(); }
 #tp-intro-overlay.tp-hide{opacity:0;pointer-events:none}
 #tp-intro-video{width:100%;height:100%;object-fit:contain;background:#070605}
 #tp-intro-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #8c6a2f;background:rgba(10,8,5,.75);color:#e8d9ae;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-#tp-intro-sound{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 22px;border-radius:999px;border:1px solid #8c6a2f;background:linear-gradient(180deg,#e8d9ae,#d9be7a 55%,#b9975b);color:#1a1408;font-family:'Playfair Display',serif;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;z-index:2}
+#tp-intro-play{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);padding:22px 46px;border-radius:999px;border:2px solid #8c6a2f;background:linear-gradient(180deg,#e8d9ae,#d9be7a 55%,#b9975b);color:#1a1408;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:20px;cursor:pointer;z-index:2;box-shadow:0 10px 34px rgba(0,0,0,.55);white-space:nowrap}
 #tp-intro-skip{position:absolute;right:16px;bottom:26px;padding:10px 16px;border-radius:999px;border:1px solid rgba(232,217,174,.5);background:rgba(10,8,5,.6);color:#e8d9ae;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;z-index:2}
 </style>
 <div id="tp-intro-overlay" role="dialog" aria-label="Vidéo de présentation Teranga Prestige" style="display:none">
   <video id="tp-intro-video" muted playsinline preload="auto" src="assets/intro.mp4"></video>
   <button id="tp-intro-close" aria-label="Fermer la vidéo">&times;</button>
-  <button id="tp-intro-sound">&#128266; Activer le son</button>
+  <button id="tp-intro-play">&#9654;&nbsp; Play</button>
   <button id="tp-intro-skip">Passer l&rsquo;intro</button>
 </div>
 <script>
@@ -7267,19 +7267,16 @@ if(window.__boInit){ window.__boInit(); }
   var ov=document.getElementById('tp-intro-overlay');
   if(!ov) return;
   var vid=document.getElementById('tp-intro-video');
-  var sb=document.getElementById('tp-intro-sound');
+  var pb=document.getElementById('tp-intro-play');
   var prevOverflow='';
   function markSeen(){ try{ localStorage.setItem('tp_intro_seen','1'); }catch(e){} }
-  function show(autoplayMuted){
+  function show(){
     ov.style.display='flex';
     ov.classList.remove('tp-hide');
     prevOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
-    sb.style.display='';
-    vid.currentTime=0;
-    if(autoplayMuted){ vid.muted=true; } else { vid.muted=false; }
-    var p=vid.play();
-    if(p&&p.catch){ p.catch(function(){ vid.muted=true; var p2=vid.play(); if(p2&&p2.catch)p2.catch(function(){}); }); }
+    pb.style.display='';
+    try{ vid.pause(); vid.currentTime=0; }catch(e){}
   }
   function close(){
     markSeen();
@@ -7290,12 +7287,12 @@ if(window.__boInit){ window.__boInit(); }
   }
   document.getElementById('tp-intro-close').addEventListener('click',close);
   document.getElementById('tp-intro-skip').addEventListener('click',close);
-  sb.addEventListener('click',function(){ vid.muted=false; vid.volume=1; var p=vid.play(); if(p&&p.catch)p.catch(function(){}); sb.style.display='none'; });
+  pb.addEventListener('click',function(){ vid.muted=false; vid.volume=1; var p=vid.play(); if(p&&p.catch)p.catch(function(){}); pb.style.display='none'; });
   vid.addEventListener('ended',close);
-  window.tpPlayIntro=function(){ show(false); };
+  window.tpPlayIntro=function(){ show(); };
   var seen=false;
   try{ seen=!!localStorage.getItem('tp_intro_seen'); }catch(e){}
-  if(!seen){ show(true); }
+  if(!seen){ show(); }
 })();
 </script>
 </body>
