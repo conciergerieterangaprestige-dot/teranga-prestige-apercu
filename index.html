@@ -7289,10 +7289,14 @@ if(window.__boInit){ window.__boInit(); }
   document.getElementById('tp-intro-skip').addEventListener('click',close);
   pb.addEventListener('click',function(){ vid.muted=false; vid.volume=1; var p=vid.play(); if(p&&p.catch)p.catch(function(){}); pb.style.display='none'; });
   vid.addEventListener('ended',close);
+  var lastOvTap=0;
+  ov.addEventListener('click',function(e){
+    if(e.target!==vid && e.target!==ov){ return; }
+    var nowT=Date.now();
+    if(nowT-lastOvTap<350){ lastOvTap=0; close(); } else { lastOvTap=nowT; }
+  });
   window.tpPlayIntro=function(){ show(); };
-  var seen=false;
-  try{ seen=!!localStorage.getItem('tp_intro_seen'); }catch(e){}
-  if(!seen){ show(); }
+  show();
 })();
 </script>
 </body>
